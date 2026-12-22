@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | Smart Library</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="index.html">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main>
+    <header class="page-head">
+      <h1>Welcome to Smart Library Management System</h1>
+      <p>Manage your collection and compare three data structures.</p>
+    </header>
+    <div id="message" class="message" hidden></div>
+    <section class="stats">
+      <div class="card stat"><span class="icon" data-icon="book"></span><div><strong id="total">-</strong><span>Total Books</span></div></div>
+      <div class="card stat"><span class="icon green" data-icon="check"></span><div><strong id="available">-</strong><span>Available Books</span></div></div>
+      <div class="card stat"><span class="icon amber" data-icon="clock"></span><div><strong id="issued">-</strong><span>Issued Books</span></div></div>
+    </section>
+    <section class="features">
+      <a class="card feature" href="add-book.html"><span class="icon" data-icon="plus"></span><h3>Add New Book</h3><p>Register a book in all three structures.</p></a>
+      <a class="card feature" href="search-book.html"><span class="icon" data-icon="search"></span><h3>Search Book</h3><p>Find by ID and time the lookup.</p></a>
+      <a class="card feature" href="delete-book.html"><span class="icon" data-icon="trash"></span><h3>Delete Book</h3><p>Remove a book after confirmation.</p></a>
+      <a class="card feature" href="books.html"><span class="icon" data-icon="list"></span><h3>View All Books</h3><p>Browse, issue and return books.</p></a>
+    </section>
+    <section class="card">
+      <h2>Recent Books</h2>
+      <div class="table-wrap"><table><thead><tr><th>ID</th><th>Title</th><th>Author</th><th>Category</th><th>Status</th></tr></thead><tbody id="recent"></tbody></table></div>
+    </section>
+  </main>
+  <script src="js/app.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

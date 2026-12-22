@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Delete Book | Smart Library</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="delete-book.html">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main>
+    <header class="page-head">
+      <h1>Delete Book</h1>
+      <p>The book is removed from all three structures and from the JSON file.</p>
+    </header>
+    <form class="card narrow" id="delete-form" novalidate>
+      <label for="id">Book ID</label>
+      <input id="id" type="text" inputmode="numeric" placeholder="e.g. 101">
+      <button class="btn danger" type="submit">Delete</button>
+      <div id="message" class="message" hidden></div>
+    </form>
+  </main>
+  <script src="js/app.js"></script>
+  <script src="js/books.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Search Book | Smart Library</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="search-book.html">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main>
+    <header class="page-head">
+      <h1>Search Book</h1>
+      <p>Look up a Book ID using the data structure you choose.</p>
+    </header>
+    <form class="card narrow" id="search-form" novalidate>
+      <label for="id">Book ID</label>
+      <input id="id" type="text" inputmode="numeric" placeholder="e.g. 101">
+      <label for="structure">Data structure</label>
+      <select id="structure"><option value="array">Unsorted Array</option><option value="avl">AVL Tree</option><option value="hash">Hash Table</option></select>
+      <button class="btn" type="submit">Search</button>
+      <div id="message" class="message" hidden></div>
+    </form>
+    <section class="card narrow" id="result" hidden></section>
+  </main>
+  <script src="js/app.js"></script>
+  <script src="js/books.js"></script>
+</body>
+</html>

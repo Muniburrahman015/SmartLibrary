@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Performance | Smart Library</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="performance.html">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main>
+    <header class="page-head">
+      <h1>Performance Comparison</h1>
+      <p>Real measurements from the C++ backend, next to the theory.</p>
+    </header>
+    <section class="card">
+      <h2>Run benchmark</h2>
+      <p class="muted">Each size uses one identical dataset for all three structures: a warm-up, then 7 timed trials. Updating searches for an existing ID and changes its status. Sizes of 100,000 can take a minute or more.</p>
+      <div class="toolbar" id="sizes">
+        <label class="check"><input type="checkbox" value="100" checked> 100</label>
+        <label class="check"><input type="checkbox" value="1000" checked> 1,000</label>
+        <label class="check"><input type="checkbox" value="10000" checked> 10,000</label>
+        <label class="check"><input type="checkbox" value="100000" checked> 100,000</label>
+        <button class="btn" id="run">Run Benchmark</button>
+      </div>
+      <div id="message" class="message" hidden></div>
+    </section>
+
+    <section class="card">
+      <h2>Live structure status</h2>
+      <div class="live" id="live"></div>
+    </section>
+
+    <div id="results" hidden>
+      <section class="card">
+        <h2>Performance graphs</h2>
+        <p class="muted">Median time per operation, in nanoseconds (lower is better). Both axes are logarithmic.</p>
+        <div class="legend"><span><i style="background:#d97706"></i>Unsorted Array</span><span><i style="background:#1d4ed8"></i>AVL Tree</span><span><i style="background:#059669"></i>Hash Table</span></div>
+        <div class="charts">
+          <figure><figcaption>Insertion</figcaption><canvas id="chart-insert"></canvas></figure>
+          <figure><figcaption>Searching</figcaption><canvas id="chart-search"></canvas></figure>
+          <figure><figcaption>Updating</figcaption><canvas id="chart-update"></canvas></figure>
+          <figure><figcaption>Deletion</figcaption><canvas id="chart-delete"></canvas></figure>
+          <figure><figcaption>Structure memory (bytes per record)</figcaption><canvas id="chart-memory"></canvas></figure>
+        </div>
+      </section>
+      <section class="card">
+        <h2>Benchmarking results</h2>
+        <p class="muted">Batch times cover all operations in one trial. Std. dev. shows variability between trials.</p>
+        <div id="tables"></div>
+      </section>
+      <section class="card">
+        <h2>Weighted decision matrix</h2>
+        <p class="muted">Weighted score = sum of (weight &times; rating / 5). Maximum 1.00.</p>
+        <div class="table-wrap"><table id="matrix"></table></div>
+        <div class="message success" id="recommendation"></div>
+        <ul class="notes" id="reasons"></ul>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>Complexity comparison</h2>
+      <div class="table-wrap"><table class="grid">
+        <thead><tr><th>Structure</th><th>Operation</th><th>Best</th><th>Average</th><th>Worst</th><th>Space</th></tr></thead>
+        <tbody>
+<tr><th rowspan="4" scope="rowgroup">Unsorted Array</th><td>Search</td><td>O(1)</td><td>O(n)</td><td>O(n)</td><td rowspan="4">O(n)</td></tr>
+<tr><td>Insert</td><td>O(1)</td><td>O(1) amortized</td><td>O(n) when resizing</td></tr>
+<tr><td>Update</td><td>O(1)</td><td>O(n)</td><td>O(n)</td></tr>
+<tr><td>Delete</td><td>O(1)</td><td>O(n)</td><td>O(n)</td></tr>
+<tr><th rowspan="4" scope="rowgroup">AVL Tree</th><td>Search</td><td>O(1)</td><td>O(log n)</td><td>O(log n)</td><td rowspan="4">O(n)</td></tr>
+<tr><td>Insert</td><td>O(log n)</td><td>O(log n)</td><td>O(log n)</td></tr>
+<tr><td>Update</td><td>O(1)</td><td>O(log n)</td><td>O(log n)</td></tr>
+<tr><td>Delete</td><td>O(log n)</td><td>O(log n)</td><td>O(log n)</td></tr>
+<tr><th rowspan="4" scope="rowgroup">Hash Table</th><td>Search</td><td>O(1)</td><td>O(1)</td><td>O(n)</td><td rowspan="4">O(n + m)</td></tr>
+<tr><td>Insert</td><td>O(1)</td><td>O(1) amortized</td><td>O(n)</td></tr>
+<tr><td>Update</td><td>O(1)</td><td>O(1)</td><td>O(n)</td></tr>
+<tr><td>Delete</td><td>O(1)</td><td>O(1)</td><td>O(n)</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Assumptions</h3>
+      <ul class="notes">
+        <li><b>n</b> is the number of books, <b>m</b> the number of hash buckets. Comparing two IDs and copying one record count as constant time.</li>
+        <li>Update means searching by ID and then replacing the title, author and category, so its complexity follows search.</li>
+        <li>Array insert appends at the end <em>without</em> checking for a duplicate ID. The library checks duplicates using the hash table first. If the array had to check by itself, insert would be O(n).</li>
+        <li>Array delete finds the book (O(n)) and then moves the last book into the gap (O(1)).</li>
+        <li>AVL height stays O(log n) because rotations keep every balance factor between -1 and +1.</li>
+        <li>Hash table averages assume the hash function spreads IDs roughly evenly.</li>
+      </ul>
+      <h3>Collisions and load factor</h3>
+      <p>Two IDs that map to the same bucket <b>collide</b> and share a linked list. The <b>load factor</b> (&alpha; = n / m) is the average list length, so an average search costs about O(1 + &alpha;). This table rehashes into roughly twice as many buckets before &alpha; would exceed 0.75. One rehash costs O(n), but it is rare. If many IDs fall into one bucket (for example, all multiples of the bucket count), a search degrades to O(n). A lower load factor means shorter lists but more memory for empty buckets.</p>
+    </section>
+  </main>
+  <script src="js/app.js"></script>
+  <script src="js/performance.js"></script>
+</body>
+</html>
