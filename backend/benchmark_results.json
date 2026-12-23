@@ -1,43 +1,43 @@
 {
   "matrix": {
     "array": {
-      "bytesPerRecord": 188.74384,
-      "growth": 1.2751203942179778,
+      "bytesPerRecord": 235.9312,
+      "growth": 0.9845361420691882,
       "ratings": [
         1,
-        4,
+        3,
         1,
         2,
         5
       ],
-      "score": 0.44000000000000006,
-      "timeRatio": 357.4632053689759
+      "score": 0.4,
+      "timeRatio": 119.32995277856158
     },
     "avl": {
-      "bytesPerRecord": 168.00016,
-      "growth": 0.41761861618999974,
+      "bytesPerRecord": 168.0016,
+      "growth": 0.19511861584446258,
       "ratings": [
         3,
         5,
-        3,
+        4,
         5,
         2
       ],
-      "score": 0.74,
-      "timeRatio": 3.579466357464688
+      "score": 0.78,
+      "timeRatio": 5.196196685923584
     },
     "hash": {
-      "bytesPerRecord": 168.46088,
-      "growth": 0.320834952652212,
+      "bytesPerRecord": 172.5752,
+      "growth": 0.0,
       "ratings": [
         5,
         5,
-        4,
+        5,
         4,
         4
       ],
-      "score": 0.9,
-      "timeRatio": 1.0997984688180258
+      "score": 0.94,
+      "timeRatio": 1.0
     }
   },
   "seed": 20260101,
@@ -45,107 +45,107 @@
     {
       "array": {
         "delete": {
-          "maxUs": 6.462000000000001,
-          "medianUs": 4.024,
-          "minUs": 3.537,
+          "maxUs": 10.552999999999999,
+          "medianUs": 6.946000000000001,
+          "minUs": 6.704,
           "operations": 50,
-          "perOpNs": 80.48,
-          "stddevUs": 1.1873679174664318
+          "perOpNs": 138.92000000000002,
+          "stddevUs": 1.3908994006962336
         },
         "insert": {
-          "maxUs": 15.209000000000001,
-          "medianUs": 14.37,
-          "minUs": 13.305,
+          "maxUs": 43.239,
+          "medianUs": 29.045,
+          "minUs": 27.491,
           "operations": 100,
-          "perOpNs": 143.7,
-          "stddevUs": 0.5826123435502746
+          "perOpNs": 290.45,
+          "stddevUs": 6.681350234225186
         },
         "memoryBytes": 18448,
         "search": {
-          "maxUs": 34.989999999999995,
-          "medianUs": 26.32,
-          "minUs": 25.660000000000004,
+          "maxUs": 81.4,
+          "medianUs": 56.92999999999999,
+          "minUs": 53.94500000000001,
           "operations": 1000,
-          "perOpNs": 26.32,
-          "stddevUs": 3.308766674270322
+          "perOpNs": 56.92999999999999,
+          "stddevUs": 9.750307199067652
         },
         "update": {
-          "maxUs": 5.805,
-          "medianUs": 3.245,
-          "minUs": 3.195,
+          "maxUs": 10.965,
+          "medianUs": 7.015000000000001,
+          "minUs": 6.37,
           "operations": 100,
-          "perOpNs": 32.45,
-          "stddevUs": 0.9585523559240877
+          "perOpNs": 70.15,
+          "stddevUs": 1.5791476000859268
         }
       },
       "avl": {
         "delete": {
-          "maxUs": 5.109,
-          "medianUs": 3.714,
-          "minUs": 3.5839999999999996,
+          "maxUs": 9.697000000000001,
+          "medianUs": 7.367000000000001,
+          "minUs": 7.13,
           "operations": 50,
-          "perOpNs": 74.28,
-          "stddevUs": 0.5447229964460312
+          "perOpNs": 147.34000000000003,
+          "stddevUs": 0.928996745086307
         },
         "insert": {
-          "maxUs": 14.302999999999999,
-          "medianUs": 12.620999999999999,
-          "minUs": 11.794,
+          "maxUs": 37.56,
+          "medianUs": 24.842,
+          "minUs": 23.316,
           "operations": 100,
-          "perOpNs": 126.20999999999998,
-          "stddevUs": 0.8996787257259162
+          "perOpNs": 248.42,
+          "stddevUs": 5.020030667711295
         },
         "memoryBytes": 16816,
         "search": {
-          "maxUs": 11.309999999999999,
-          "medianUs": 9.945,
-          "minUs": 9.709999999999999,
+          "maxUs": 25.689999999999998,
+          "medianUs": 21.14,
+          "minUs": 17.73,
           "operations": 1000,
-          "perOpNs": 9.945,
-          "stddevUs": 0.5543067313148488
+          "perOpNs": 21.14,
+          "stddevUs": 2.3406727258469533
         },
         "update": {
-          "maxUs": 1.6,
-          "medianUs": 1.24,
-          "minUs": 1.225,
+          "maxUs": 4.045,
+          "medianUs": 2.67,
+          "minUs": 2.505,
           "operations": 100,
-          "perOpNs": 12.4,
-          "stddevUs": 0.13619401427305655
+          "perOpNs": 26.7,
+          "stddevUs": 0.5365620276573897
         }
       },
       "hash": {
         "delete": {
-          "maxUs": 6.0089999999999995,
-          "medianUs": 3.6439999999999997,
-          "minUs": 3.035,
+          "maxUs": 6.916,
+          "medianUs": 4.854,
+          "minUs": 4.29,
           "operations": 50,
-          "perOpNs": 72.88,
-          "stddevUs": 1.0402374728878014
+          "perOpNs": 97.08,
+          "stddevUs": 1.0407478080687946
         },
         "insert": {
-          "maxUs": 13.965,
-          "medianUs": 12.744000000000002,
-          "minUs": 12.625,
+          "maxUs": 39.782,
+          "medianUs": 29.63,
+          "minUs": 24.070999999999998,
           "operations": 100,
-          "perOpNs": 127.44000000000001,
-          "stddevUs": 0.6138176788405024
+          "perOpNs": 296.3,
+          "stddevUs": 7.123019086367935
         },
         "memoryBytes": 16792,
         "search": {
-          "maxUs": 2.645,
-          "medianUs": 2.475,
-          "minUs": 2.455,
+          "maxUs": 7.1049999999999995,
+          "medianUs": 5.5649999999999995,
+          "minUs": 4.705,
           "operations": 1000,
-          "perOpNs": 2.475,
-          "stddevUs": 0.067232715959108
+          "perOpNs": 5.5649999999999995,
+          "stddevUs": 0.9893618674488642
         },
         "update": {
-          "maxUs": 1.5150000000000001,
-          "medianUs": 0.905,
-          "minUs": 0.865,
+          "maxUs": 4.92,
+          "medianUs": 1.895,
+          "minUs": 1.6800000000000002,
           "operations": 100,
-          "perOpNs": 9.05,
-          "stddevUs": 0.23493666826453063
+          "perOpNs": 18.95,
+          "stddevUs": 1.2236844247715877
         }
       },
       "records": 100
@@ -153,107 +153,107 @@
     {
       "array": {
         "delete": {
-          "maxUs": 147.8,
-          "medianUs": 111.07000000000001,
-          "minUs": 101.85,
+          "maxUs": 282.76,
+          "medianUs": 244.36999999999998,
+          "minUs": 227.61999999999998,
           "operations": 500,
-          "perOpNs": 222.14000000000004,
-          "stddevUs": 15.459858466671806
+          "perOpNs": 488.73999999999995,
+          "stddevUs": 21.310765220557297
         },
         "insert": {
-          "maxUs": 174.44,
-          "medianUs": 124.50999999999999,
-          "minUs": 116.92,
+          "maxUs": 260.26,
+          "medianUs": 248.07,
+          "minUs": 244.51999999999998,
           "operations": 1000,
-          "perOpNs": 124.50999999999999,
-          "stddevUs": 20.58323335236948
+          "perOpNs": 248.07,
+          "stddevUs": 5.393338042260587
         },
         "memoryBytes": 147472,
         "search": {
-          "maxUs": 327.615,
-          "medianUs": 285.625,
-          "minUs": 264.835,
+          "maxUs": 646.905,
+          "medianUs": 613.73,
+          "minUs": 556.0350000000001,
           "operations": 1000,
-          "perOpNs": 285.625,
-          "stddevUs": 26.2865055231586
+          "perOpNs": 613.73,
+          "stddevUs": 28.354637690709907
         },
         "update": {
-          "maxUs": 296.6,
-          "medianUs": 248.38000000000002,
-          "minUs": 240.8,
+          "maxUs": 553.665,
+          "medianUs": 548.045,
+          "minUs": 543.5899999999999,
           "operations": 1000,
-          "perOpNs": 248.38000000000002,
-          "stddevUs": 22.37022494937667
+          "perOpNs": 548.045,
+          "stddevUs": 3.6418635666503905
         }
       },
       "avl": {
         "delete": {
-          "maxUs": 84.16,
-          "medianUs": 64.37,
-          "minUs": 54.07000000000001,
+          "maxUs": 160.35999999999999,
+          "medianUs": 123.34,
+          "minUs": 109.49000000000001,
           "operations": 500,
-          "perOpNs": 128.74,
-          "stddevUs": 11.37509518536836
+          "perOpNs": 246.68,
+          "stddevUs": 15.948172309076666
         },
         "insert": {
-          "maxUs": 231.66,
-          "medianUs": 182.74,
-          "minUs": 174.75,
+          "maxUs": 415.71999999999997,
+          "medianUs": 391.68,
+          "minUs": 353.2,
           "operations": 1000,
-          "perOpNs": 182.74,
-          "stddevUs": 19.524634378626594
+          "perOpNs": 391.68,
+          "stddevUs": 19.24010605356376
         },
         "memoryBytes": 168016,
         "search": {
-          "maxUs": 47.505,
-          "medianUs": 21.56,
-          "minUs": 20.905,
+          "maxUs": 50.14,
+          "medianUs": 47.06,
+          "minUs": 43.21,
           "operations": 1000,
-          "perOpNs": 21.56,
-          "stddevUs": 9.828359415971917
+          "perOpNs": 47.06,
+          "stddevUs": 2.051148052514331
         },
         "update": {
-          "maxUs": 39.62,
-          "medianUs": 28.925,
-          "minUs": 28.505000000000003,
+          "maxUs": 82.285,
+          "medianUs": 66.12,
+          "minUs": 60.835,
           "operations": 1000,
-          "perOpNs": 28.925,
-          "stddevUs": 4.704190001629245
+          "perOpNs": 66.12,
+          "stddevUs": 6.759966363680755
         }
       },
       "hash": {
         "delete": {
-          "maxUs": 40.910000000000004,
-          "medianUs": 33.18,
-          "minUs": 22.130000000000003,
+          "maxUs": 42.739999999999995,
+          "medianUs": 42.03,
+          "minUs": 37.53,
           "operations": 500,
-          "perOpNs": 66.36,
-          "stddevUs": 6.57116029473088
+          "perOpNs": 84.06,
+          "stddevUs": 1.8052463227255948
         },
         "insert": {
-          "maxUs": 220.92,
-          "medianUs": 129.95,
-          "minUs": 120.07000000000001,
+          "maxUs": 271.49,
+          "medianUs": 258.96,
+          "minUs": 233.76,
           "operations": 1000,
-          "perOpNs": 129.95,
-          "stddevUs": 34.91957303508135
+          "perOpNs": 258.96,
+          "stddevUs": 12.820767936289569
         },
         "memoryBytes": 164792,
         "search": {
-          "maxUs": 5.3549999999999995,
-          "medianUs": 3.4450000000000003,
-          "minUs": 3.085,
+          "maxUs": 7.7299999999999995,
+          "medianUs": 7.0200000000000005,
+          "minUs": 6.154999999999999,
           "operations": 1000,
-          "perOpNs": 3.4450000000000003,
-          "stddevUs": 0.855419000646272
+          "perOpNs": 7.020000000000001,
+          "stddevUs": 0.4599702371323814
         },
         "update": {
-          "maxUs": 11.92,
-          "medianUs": 10.879999999999999,
-          "minUs": 9.785,
+          "maxUs": 25.305,
+          "medianUs": 23.735,
+          "minUs": 20.97,
           "operations": 1000,
-          "perOpNs": 10.879999999999999,
-          "stddevUs": 0.6761313270575261
+          "perOpNs": 23.735,
+          "stddevUs": 1.4148140547520056
         }
       },
       "records": 1000
@@ -261,218 +261,110 @@
     {
       "array": {
         "delete": {
-          "maxUs": 6910.8,
-          "medianUs": 6433.0,
-          "minUs": 5644.0,
+          "maxUs": 10947.8,
+          "medianUs": 6893.7,
+          "minUs": 6507.4,
           "operations": 1000,
-          "perOpNs": 6433.0,
-          "stddevUs": 441.5170303569706
+          "perOpNs": 6893.7,
+          "stddevUs": 1583.8331432680293
         },
         "insert": {
-          "maxUs": 4992.5,
-          "medianUs": 2243.2,
-          "minUs": 2014.5,
+          "maxUs": 3261.2,
+          "medianUs": 2329.0,
+          "minUs": 2223.9,
           "operations": 10000,
-          "perOpNs": 224.32,
-          "stddevUs": 1055.191928603738
+          "perOpNs": 232.9,
+          "stddevUs": 361.81304301425905
         },
         "memoryBytes": 2359312,
         "search": {
-          "maxUs": 10902.414999999999,
-          "medianUs": 7686.93,
-          "minUs": 7265.235000000001,
+          "maxUs": 9720.135,
+          "medianUs": 8668.2,
+          "minUs": 7355.0,
           "operations": 1000,
-          "perOpNs": 7686.93,
-          "stddevUs": 1300.9979855795864
+          "perOpNs": 8668.2,
+          "stddevUs": 932.5385495861744
         },
         "update": {
-          "maxUs": 8384.505000000001,
-          "medianUs": 7243.325,
-          "minUs": 6777.2,
+          "maxUs": 9127.33,
+          "medianUs": 7498.410000000001,
+          "minUs": 7045.860000000001,
           "operations": 1000,
-          "perOpNs": 7243.325,
-          "stddevUs": 606.3307745148765
+          "perOpNs": 7498.410000000001,
+          "stddevUs": 850.1804882151004
         }
       },
       "avl": {
         "delete": {
-          "maxUs": 549.5,
-          "medianUs": 409.8,
-          "minUs": 254.2,
+          "maxUs": 422.4,
+          "medianUs": 250.2,
+          "minUs": 244.0,
           "operations": 1000,
-          "perOpNs": 409.8,
-          "stddevUs": 104.6391645699867
+          "perOpNs": 250.2,
+          "stddevUs": 66.31494839741927
         },
         "insert": {
-          "maxUs": 5078.0,
-          "medianUs": 3948.4,
-          "minUs": 2594.3,
+          "maxUs": 4817.5,
+          "medianUs": 3045.2,
+          "minUs": 2950.2,
           "operations": 10000,
-          "perOpNs": 394.84,
-          "stddevUs": 904.1473325999578
+          "perOpNs": 304.52,
+          "stddevUs": 687.829600645254
         },
         "memoryBytes": 1680016,
         "search": {
-          "maxUs": 197.6,
-          "medianUs": 65.52000000000001,
-          "minUs": 50.339999999999996,
+          "maxUs": 81.55499999999999,
+          "medianUs": 59.785000000000004,
+          "minUs": 58.685,
           "operations": 1000,
-          "perOpNs": 65.52000000000001,
-          "stddevUs": 51.608466913316235
+          "perOpNs": 59.78500000000001,
+          "stddevUs": 8.29991315215607
         },
         "update": {
-          "maxUs": 260.77,
-          "medianUs": 79.625,
-          "minUs": 67.31,
+          "maxUs": 133.54500000000002,
+          "medianUs": 82.37,
+          "minUs": 80.025,
           "operations": 1000,
-          "perOpNs": 79.625,
-          "stddevUs": 80.67054540064852
+          "perOpNs": 82.37,
+          "stddevUs": 19.897493949645785
         }
       },
       "hash": {
         "delete": {
-          "maxUs": 137.2,
-          "medianUs": 69.3,
-          "minUs": 47.2,
+          "maxUs": 60.9,
+          "medianUs": 58.6,
+          "minUs": 55.3,
           "operations": 1000,
-          "perOpNs": 69.3,
-          "stddevUs": 39.564077020400596
+          "perOpNs": 58.6,
+          "stddevUs": 1.932922780710724
         },
         "insert": {
-          "maxUs": 3308.8,
-          "medianUs": 1892.6,
-          "minUs": 1452.0,
+          "maxUs": 2482.5,
+          "medianUs": 1735.5,
+          "minUs": 1627.2,
           "operations": 10000,
-          "perOpNs": 189.26,
-          "stddevUs": 679.0021070869896
+          "perOpNs": 173.55,
+          "stddevUs": 309.08680549860634
         },
         "memoryBytes": 1725752,
         "search": {
-          "maxUs": 5.904999999999999,
-          "medianUs": 2.755,
-          "minUs": 2.44,
+          "maxUs": 6.609999999999999,
+          "medianUs": 2.9899999999999998,
+          "minUs": 2.925,
           "operations": 1000,
-          "perOpNs": 2.755,
-          "stddevUs": 1.5216778803112605
+          "perOpNs": 2.9899999999999993,
+          "stddevUs": 1.3615948282034842
         },
         "update": {
-          "maxUs": 62.625,
-          "medianUs": 15.915000000000001,
-          "minUs": 13.99,
+          "maxUs": 20.509999999999998,
+          "medianUs": 16.925,
+          "minUs": 16.475,
           "operations": 1000,
-          "perOpNs": 15.915000000000003,
-          "stddevUs": 17.847271266685745
+          "perOpNs": 16.925,
+          "stddevUs": 1.369311610158288
         }
       },
       "records": 10000
-    },
-    {
-      "array": {
-        "delete": {
-          "maxUs": 337380.1,
-          "medianUs": 270899.4,
-          "minUs": 262728.6,
-          "operations": 1000,
-          "perOpNs": 270899.4,
-          "stddevUs": 26481.623673147198
-        },
-        "insert": {
-          "maxUs": 26423.2,
-          "medianUs": 20883.0,
-          "minUs": 19332.5,
-          "operations": 100000,
-          "perOpNs": 208.83,
-          "stddevUs": 3150.2045377282743
-        },
-        "memoryBytes": 18874384,
-        "search": {
-          "maxUs": 393915.3,
-          "medianUs": 285130.8,
-          "minUs": 280079.4,
-          "operations": 1000,
-          "perOpNs": 285130.8,
-          "stddevUs": 41323.419051780395
-        },
-        "update": {
-          "maxUs": 281024.4,
-          "medianUs": 266329.9,
-          "minUs": 209713.9,
-          "operations": 1000,
-          "perOpNs": 266329.9,
-          "stddevUs": 25225.21016992063
-        }
-      },
-      "avl": {
-        "delete": {
-          "maxUs": 1257.9,
-          "medianUs": 747.8,
-          "minUs": 658.2,
-          "operations": 1000,
-          "perOpNs": 747.8,
-          "stddevUs": 246.446122770417
-        },
-        "insert": {
-          "maxUs": 93736.5,
-          "medianUs": 82214.2,
-          "minUs": 63982.6,
-          "operations": 100000,
-          "perOpNs": 822.142,
-          "stddevUs": 10633.693988203813
-        },
-        "memoryBytes": 16800016,
-        "search": {
-          "maxUs": 514.8,
-          "medianUs": 230.8,
-          "minUs": 220.1,
-          "operations": 1000,
-          "perOpNs": 230.8,
-          "stddevUs": 108.92831631507985
-        },
-        "update": {
-          "maxUs": 623.1,
-          "medianUs": 304.4,
-          "minUs": 296.6,
-          "operations": 1000,
-          "perOpNs": 304.4,
-          "stddevUs": 120.89983063519588
-        }
-      },
-      "hash": {
-        "delete": {
-          "maxUs": 359.6,
-          "medianUs": 249.6,
-          "minUs": 149.5,
-          "operations": 1000,
-          "perOpNs": 249.6,
-          "stddevUs": 74.89036431121608
-        },
-        "insert": {
-          "maxUs": 37148.0,
-          "medianUs": 30552.4,
-          "minUs": 23643.3,
-          "operations": 100000,
-          "perOpNs": 305.524,
-          "stddevUs": 4728.125133506435
-        },
-        "memoryBytes": 16846088,
-        "search": {
-          "maxUs": 52.2,
-          "medianUs": 35.8,
-          "minUs": 16.3,
-          "operations": 1000,
-          "perOpNs": 35.8,
-          "stddevUs": 13.204544672195253
-        },
-        "update": {
-          "maxUs": 179.3,
-          "medianUs": 141.0,
-          "minUs": 90.4,
-          "operations": 1000,
-          "perOpNs": 141.0,
-          "stddevUs": 33.797555561086995
-        }
-      },
-      "records": 100000
     }
   ],
   "trials": 7

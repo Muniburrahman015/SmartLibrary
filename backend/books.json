@@ -5,6 +5,8 @@
     "id": 101,
     "seq": 1,
     "status": "Available",
+    "studentId": "",
+    "studentName": "",
     "title": "Introduction to Algorithms"
   },
   {
@@ -12,7 +14,9 @@
     "category": "Programming",
     "id": 205,
     "seq": 2,
-    "status": "Issued",
+    "status": "Available",
+    "studentId": "",
+    "studentName": "",
     "title": "Clean Code"
   },
   {
@@ -21,6 +25,8 @@
     "id": 150,
     "seq": 3,
     "status": "Available",
+    "studentId": "",
+    "studentName": "",
     "title": "The C++ Programming Language"
   },
   {
@@ -29,6 +35,8 @@
     "id": 310,
     "seq": 4,
     "status": "Available",
+    "studentId": "",
+    "studentName": "",
     "title": "Database System Concepts"
   },
   {
@@ -36,7 +44,9 @@
     "category": "Networking",
     "id": 122,
     "seq": 5,
-    "status": "Issued",
+    "status": "Available",
+    "studentId": "",
+    "studentName": "",
     "title": "Computer Networking: A Top-Down Approach"
   },
   {
@@ -45,6 +55,8 @@
     "id": 415,
     "seq": 6,
     "status": "Available",
+    "studentId": "",
+    "studentName": "",
     "title": "Operating System Concepts"
   },
   {
@@ -53,6 +65,8 @@
     "id": 268,
     "seq": 7,
     "status": "Available",
+    "studentId": "",
+    "studentName": "",
     "title": "Artificial Intelligence: A Modern Approach"
   },
   {
@@ -61,6 +75,8 @@
     "id": 330,
     "seq": 8,
     "status": "Available",
+    "studentId": "",
+    "studentName": "",
     "title": "Design Patterns"
   }
 ]

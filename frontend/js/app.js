@@ -9,7 +9,10 @@ const ICONS = {
   chart: 'M4 20V4M4 20h16M8 16v-5M13 16V7M18 16v-8',
   book: 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5',
   check: 'M4 12l5 5L20 6',
-  clock: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 3'
+  clock: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 3',
+  menu: 'M3 6h18M3 12h18M3 18h18',
+  sun: 'M12 3v2M12 19v2M3 12h2M19 12h2M5.64 5.64l1.42 1.42M16.94 16.94l1.42 1.42M5.64 18.36l1.42-1.42M16.94 7.06l1.42-1.42M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z',
+  moon: 'M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z'
 };
 const PAGES = [
   ['index.html', 'home', 'Dashboard'], ['add-book.html', 'plus', 'Add Book'],
@@ -62,12 +65,18 @@ async function api(path, method = 'GET', body) {
 }
 
 // One table row for a book. 'extra' is an optional cell (used for the button).
-function bookRow(book, extra) {
+function bookRow(book, extra, showBorrower = false) {
   const row = el('tr');
   [book.id, book.title, book.author, book.category].forEach(v => row.appendChild(el('td', v)));
   const status = el('td');
   status.appendChild(el('span', book.status, 'badge ' + book.status));
   row.appendChild(status);
+  if (showBorrower) {
+    const borrower = book.studentName && book.studentId
+      ? `${book.studentName} (ID: ${book.studentId})`
+      : book.status === 'Issued' ? 'Not recorded' : '-';
+    row.appendChild(el('td', borrower));
+  }
   if (extra) row.appendChild(extra);
   return row;
 }
@@ -85,3 +94,67 @@ $('sidebar').innerHTML = `<div class="brand">${icon('book')} Smart Library</div>
     `<a href="${file}" class="${document.body.dataset.page === file ? 'active' : ''}">${icon(name)}<span>${label}</span></a>`
   ).join('');
 document.querySelectorAll('[data-icon]').forEach(n => n.innerHTML = icon(n.dataset.icon));
+
+const sidebar = $('sidebar');
+sidebar.setAttribute('aria-label', 'Main navigation');
+const sidebarToggle = el('button');
+sidebarToggle.type = 'button';
+sidebarToggle.className = 'icon-button sidebar-toggle';
+sidebarToggle.setAttribute('aria-controls', 'sidebar');
+sidebarToggle.setAttribute('aria-expanded', 'true');
+sidebarToggle.setAttribute('aria-label', 'Close navigation');
+sidebarToggle.innerHTML = icon('menu');
+
+let sidebarOpen = true;
+function setSidebarOpen(open) {
+  sidebarOpen = open;
+  sidebar.classList.toggle('closed', !open);
+  sidebar.setAttribute('aria-hidden', String(!open));
+  sidebar.inert = !open;
+  document.body.classList.toggle('sidebar-closed', !open);
+  sidebarToggle.setAttribute('aria-expanded', String(open));
+  sidebarToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+}
+
+sidebarToggle.addEventListener('click', () => setSidebarOpen(!sidebarOpen));
+
+const appHeader = el('header', undefined, 'app-header');
+const headerInner = el('div', undefined, 'app-header-inner');
+const appBrand = el('a', undefined, 'app-brand');
+appBrand.href = 'index.html';
+appBrand.setAttribute('aria-label', 'Smart Library home');
+appBrand.innerHTML = `${icon('book')}<span><strong>Smart Library</strong><small>Management System</small></span>`;
+
+const themeToggle = el('button', undefined, 'theme-toggle');
+themeToggle.type = 'button';
+
+function setTheme(theme, save = false) {
+  document.documentElement.dataset.theme = theme;
+  const nextTheme = theme === 'dark' ? 'light' : 'dark';
+  themeToggle.replaceChildren(
+    el('span', undefined, 'theme-icon'),
+    el('span', nextTheme === 'dark' ? 'Dark Mode' : 'Light Mode', 'theme-label')
+  );
+  themeToggle.querySelector('.theme-icon').innerHTML = icon(nextTheme === 'dark' ? 'moon' : 'sun');
+  themeToggle.setAttribute('aria-label', `Switch to ${nextTheme} mode`);
+  themeToggle.setAttribute('title', `Switch to ${nextTheme} mode`);
+  if (save) localStorage.setItem('smartlibrary-theme', theme);
+  window.dispatchEvent(new Event('themechange'));
+}
+
+themeToggle.addEventListener('click', () => {
+  const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+  setTheme(current === 'dark' ? 'light' : 'dark', true);
+});
+setTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+
+headerInner.append(sidebarToggle, appBrand, themeToggle);
+appHeader.appendChild(headerInner);
+document.body.insertBefore(appHeader, sidebar);
+
+const footer = el('footer', undefined, 'app-footer');
+footer.append(
+  el('span', 'Smart Library Management System'),
+  el('span', `© ${new Date().getFullYear()} Smart Library`)
+);
+document.querySelector('main').appendChild(footer);

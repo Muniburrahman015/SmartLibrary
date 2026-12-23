@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>View All Books | Smart Library</title>
+  <script src="js/theme.js"></script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="books.html">
@@ -20,8 +21,22 @@
         <span class="badge" id="count"></span>
       </div>
       <div id="message" class="message" hidden></div>
-      <div class="table-wrap"><table><thead><tr><th>Book ID</th><th>Title</th><th>Author</th><th>Category</th><th>Status</th><th>Action</th></tr></thead><tbody id="books"></tbody></table></div>
+      <div class="table-wrap"><table><thead><tr><th>Book ID</th><th>Title</th><th>Author</th><th>Category</th><th>Status</th><th>Issued To</th><th>Action</th></tr></thead><tbody id="books"></tbody></table></div>
     </section>
+    <dialog id="issue-dialog" aria-labelledby="issue-title">
+      <form id="issue-form">
+        <h2 id="issue-title">Issue book</h2>
+        <p class="muted" id="issue-book-title"></p>
+        <label for="student-name">Student name</label>
+        <input id="student-name" type="text" maxlength="200" required>
+        <label for="student-id">Student ID</label>
+        <input id="student-id" type="text" maxlength="50" required>
+        <div class="dialog-actions">
+          <button class="btn secondary" id="cancel-issue" type="button">Cancel</button>
+          <button class="btn" type="submit">Issue book</button>
+        </div>
+      </form>
+    </dialog>
   </main>
   <script src="js/app.js"></script>
   <script src="js/books.js"></script>

@@ -9,9 +9,10 @@ A university Data Structures and Algorithms project: a library web app with a C+
 - Choose the most suitable structure with a weighted decision matrix.
 
 ## Features
+- Responsive admin-style interface with a collapsible sidebar, persistent light/dark theme, and page footer
 - Dashboard with total, available and issued counts and recent books
 - Add, search (choose the structure, see the time), update book details and delete (with confirmation)
-- View all books from any structure; Issue / Return buttons
+- View all books from any structure; issue books to a student by name and ID, and return them
 - Benchmarks at 100 / 1,000 / 10,000 / 100,000 records with graphs and a decision matrix
 - Books saved to `backend/books.json`, with a backup used to recover from a damaged primary file
 
@@ -78,10 +79,10 @@ The API test uses an isolated temporary copy of the sample data and removes it w
 | GET | `/api/books/{id}?structure=` | search with timing | 200, 400, 404 |
 | POST | `/api/books` | add | 201, 400, 409, 415, 500 |
 | PUT | `/api/books/{id}` | update title, author and category | 200, 400, 404, 415, 500 |
-| PUT | `/api/books/{id}/status` | issue / return | 200, 400, 404, 415, 500 |
+| PUT | `/api/books/{id}/status` | issue / return (issue body includes `status`, `studentName`, and `studentId`; returning with `status: "Available"` clears the current borrower) | 200, 400, 404, 409, 415, 500 |
 | DELETE | `/api/books/{id}` | delete | 200, 400, 404, 500 |
 | POST | `/api/benchmark` | run, body `{"sizes":[100,1000]}` | 200, 400, 409, 415, 500 |
-| GET | `/api/benchmark/results` | last results | 200, 404 |
+| GET | `/api/benchmark/results` | last results | 200, 404, 500 |
 
 ## Benchmarking methodology
 - One dataset per size (fixed random seed), identical for all three: unique even IDs in random order.

@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Performance | Smart Library</title>
+  <script src="js/theme.js"></script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="performance.html">
@@ -35,7 +36,7 @@
       <section class="card">
         <h2>Performance graphs</h2>
         <p class="muted">Median time per operation, in nanoseconds (lower is better). Both axes are logarithmic.</p>
-        <div class="legend"><span><i style="background:#d97706"></i>Unsorted Array</span><span><i style="background:#1d4ed8"></i>AVL Tree</span><span><i style="background:#059669"></i>Hash Table</span></div>
+        <div class="legend"><span><i class="array"></i>Unsorted Array</span><span><i class="avl"></i>AVL Tree</span><span><i class="hash"></i>Hash Table</span></div>
         <div class="charts">
           <figure><figcaption>Insertion</figcaption><canvas id="chart-insert"></canvas></figure>
           <figure><figcaption>Searching</figcaption><canvas id="chart-search"></canvas></figure>

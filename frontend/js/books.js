@@ -64,8 +64,13 @@ onSubmit('search-form', async () => {
   }
   const list = el('dl');
   const b = data.book;
-  [['Book ID', b.id], ['Title', b.title], ['Author', b.author], ['Category', b.category], ['Status', b.status]]
-    .forEach(([k, v]) => list.append(el('dt', k), el('dd', v)));
+  const details = [['Book ID', b.id], ['Title', b.title], ['Author', b.author],
+    ['Category', b.category], ['Status', b.status]];
+  if (b.status === 'Issued') {
+    details.push(['Student Name', b.studentName || 'Not recorded']);
+    details.push(['Student ID', b.studentId || 'Not recorded']);
+  }
+  details.forEach(([k, v]) => list.append(el('dt', k), el('dd', v)));
   result.replaceChildren(el('h2', 'Book found'), list, el('div', time(data.timeNs), 'message'));
   result.hidden = false;
 });
@@ -93,10 +98,19 @@ async function loadBooks() {
       const next = book.status === 'Available' ? 'Issued' : 'Available';
       const button = el('button', next === 'Issued' ? 'Issue' : 'Return', 'btn small');
       button.addEventListener('click', async () => {
+        if (next === 'Issued') {
+          $('issue-book-title').textContent = `${book.title} (ID ${book.id})`;
+          $('issue-form').reset();
+          $('issue-dialog').dataset.bookId = book.id;
+          $('issue-dialog').showModal();
+          $('student-name').focus();
+          return;
+        }
         button.disabled = true;
         showMessage('');
         try {
           await api(`/api/books/${book.id}/status`, 'PUT', { status: next });
+          showMessage(`"${book.title}" was returned and is available.`, 'success');
           await loadBooks();
         } catch (e) {
           showMessage(e.message, 'error');
@@ -104,14 +118,42 @@ async function loadBooks() {
         }
       });
       cell.appendChild(button);
-      return bookRow(book, cell);
+      return bookRow(book, cell, true);
     });
-    $('books').replaceChildren(...(rows.length ? rows : [emptyRow(6, 'The library is empty.')]));
+    $('books').replaceChildren(...(rows.length ? rows : [emptyRow(7, 'The library is empty.')]));
   } catch (e) {
     showMessage(e.message, 'error');
   }
 }
 if ($('books')) {
   $('structure').addEventListener('change', loadBooks);
+  $('cancel-issue').addEventListener('click', () => $('issue-dialog').close());
+  $('issue-dialog').addEventListener('close', () => {
+    delete $('issue-dialog').dataset.bookId;
+    $('issue-form').reset();
+  });
+  $('issue-form').addEventListener('submit', async event => {
+    event.preventDefault();
+    const dialog = $('issue-dialog');
+    const bookId = dialog.dataset.bookId;
+    if (!bookId) return;
+    const submit = $('issue-form').querySelector('[type="submit"]');
+    submit.disabled = true;
+    showMessage('');
+    try {
+      const studentName = $('student-name').value.trim();
+      const studentId = $('student-id').value.trim();
+      await api(`/api/books/${bookId}/status`, 'PUT', {
+        status: 'Issued', studentName, studentId
+      });
+      dialog.close();
+      showMessage(`Book issued to ${studentName} (ID: ${studentId}).`, 'success');
+      await loadBooks();
+    } catch (e) {
+      showMessage(e.message, 'error');
+    } finally {
+      submit.disabled = false;
+    }
+  });
   loadBooks();
 }

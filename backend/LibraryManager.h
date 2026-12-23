@@ -80,15 +80,20 @@ public:
         return true;
     }
 
-    bool setStatus(int id, const std::string& status) {
+    bool setStatus(int id, const std::string& status, const std::string& studentName = "",
+                   const std::string& studentId = "") {
         if (status != "Available" && status != "Issued") return false;
         Book* a = array.search(id);
         Book* t = tree.search(id);
         Book* h = table.search(id);
         if (!a || !t || !h) return false;
-        a->status = status;
-        t->status = status;
-        h->status = status;
+        const std::string name = status == "Issued" ? studentName : "";
+        const std::string student = status == "Issued" ? studentId : "";
+        for (Book* book : {a, t, h}) {
+            book->status = status;
+            book->studentName = name;
+            book->studentId = student;
+        }
         return true;
     }
 
@@ -135,7 +140,8 @@ public:
             Book* copies[2] = {tree.search(a.id), table.search(a.id)};
             for (Book* c : copies)
                 if (!c || c->title != a.title || c->author != a.author ||
-                    c->category != a.category || c->status != a.status || c->seq != a.seq)
+                    c->category != a.category || c->studentName != a.studentName ||
+                    c->studentId != a.studentId || c->status != a.status || c->seq != a.seq)
                     same = false;
         });
         return same;

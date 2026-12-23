@@ -44,7 +44,15 @@ try {
         }
     }
     if (-not $ready) { throw 'Server did not become ready.' }
-    if ($initial.total -ne 8 -or -not $initial.inSync) { throw 'Initial library state is invalid.' }
+    if (-not $initial.inSync) { throw 'Initial library state is invalid.' }
+
+    $resultsPath = Join-Path $tempRoot 'backend\benchmark_results.json'
+    [System.IO.File]::WriteAllText($resultsPath, '{invalid json')
+    Assert-StatusCode 500 { Invoke-RestMethod -Uri "$base/api/benchmark/results" }
+    [System.IO.File]::WriteAllText($resultsPath, '[]')
+    Assert-StatusCode 500 { Invoke-RestMethod -Uri "$base/api/benchmark/results" }
+    Remove-Item -LiteralPath $resultsPath
+    Assert-StatusCode 404 { Invoke-RestMethod -Uri "$base/api/benchmark/results" }
 
     Assert-StatusCode 400 {
         Invoke-RestMethod -Uri "$base/api/books" -Method Post -ContentType 'application/json' -Body '{'
@@ -89,24 +97,51 @@ try {
             -ContentType 'application/json' -Body $details
     }
 
+    Assert-StatusCode 400 {
+        Invoke-RestMethod -Uri "$base/api/books/$testId/status" -Method Put `
+            -ContentType 'application/json' -Body '{"status":"Issued"}'
+    }
+    $issue = @{ status = 'Issued'; studentName = 'Student One'; studentId = 'S-1001' } |
+        ConvertTo-Json -Compress
     Invoke-RestMethod -Uri "$base/api/books/$testId/status" -Method Put `
-        -ContentType 'application/json' -Body '{"status":"Issued"}' | Out-Null
+        -ContentType 'application/json' -Body $issue | Out-Null
+    $issuedBook = (Invoke-RestMethod -Uri "$base/api/books/$testId").book
+    if ($issuedBook.studentName -ne 'Student One' -or $issuedBook.studentId -ne 'S-1001') {
+        throw 'Issue did not save the borrowing student.'
+    }
+    Assert-StatusCode 409 {
+        Invoke-RestMethod -Uri "$base/api/books/$testId/status" -Method Put `
+            -ContentType 'application/json' -Body $issue
+    }
     Assert-StatusCode 400 {
         Invoke-RestMethod -Uri "$base/api/books/$testId/status" -Method Put `
             -ContentType 'application/json' -Body '{"status":"Lost"}'
     }
+    Invoke-RestMethod -Uri "$base/api/books/$testId/status" -Method Put `
+        -ContentType 'application/json' -Body '{"status":"Available"}' | Out-Null
+    $returnedBook = (Invoke-RestMethod -Uri "$base/api/books/$testId").book
+    if ($returnedBook.status -ne 'Available' -or $returnedBook.studentName -or $returnedBook.studentId) {
+        throw 'Return did not clear the current borrower.'
+    }
+    $issue = @{ status = 'Issued'; studentName = 'Student One'; studentId = 'S-1001' } |
+        ConvertTo-Json -Compress
+    Invoke-RestMethod -Uri "$base/api/books/$testId/status" -Method Put `
+        -ContentType 'application/json' -Body $issue | Out-Null
     Assert-StatusCode 400 { Invoke-RestMethod -Uri "$base/api/books?structure=unknown" }
     Assert-StatusCode 404 { Invoke-RestMethod -Uri "$base/api/books/999999989" }
 
     $afterUpdates = Invoke-RestMethod -Uri "$base/api/stats"
-    if (-not $afterUpdates.inSync -or $afterUpdates.total -ne 9 -or $afterUpdates.issued -ne 3) {
+    $expectedTotal = [int]$initial.total + 1
+    $expectedIssued = [int]$initial.issued + 1
+    if (-not $afterUpdates.inSync -or $afterUpdates.total -ne $expectedTotal -or
+        $afterUpdates.issued -ne $expectedIssued) {
         throw 'Data structures or dashboard counts are inconsistent.'
     }
     Invoke-RestMethod -Uri "$base/api/books/$testId" -Method Delete | Out-Null
     $created = $false
     Assert-StatusCode 404 { Invoke-RestMethod -Uri "$base/api/books/$testId" }
     $final = Invoke-RestMethod -Uri "$base/api/stats"
-    if ($final.total -ne 8 -or -not $final.inSync) { throw 'API test cleanup failed.' }
+    if ($final.total -ne $initial.total -or -not $final.inSync) { throw 'API test cleanup failed.' }
     Write-Output 'API integration tests passed.'
 } finally {
     if ($created -and $server -and -not $server.HasExited) {

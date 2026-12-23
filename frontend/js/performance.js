@@ -1,7 +1,6 @@
 // performance.js - runs the C++ benchmark and draws tables, charts and the matrix.
 const KEYS = ['array', 'avl', 'hash'];
 const NAMES = { array: 'Unsorted Array', avl: 'AVL Tree', hash: 'Hash Table' };
-const COLORS = { array: '#d97706', avl: '#1d4ed8', hash: '#059669' };
 const OPS = [['insert', 'Insertion'], ['search', 'Searching'],
              ['update', 'Updating'], ['delete', 'Deletion']];
 const CRITERIA = [['Execution Efficiency', 30], ['Memory Efficiency', 20], ['Scalability', 20],
@@ -28,6 +27,7 @@ function drawChart(canvas, sizes, series) {
   canvas.width = width * ratio;
   canvas.height = height * ratio;
   const g = canvas.getContext('2d');
+  const styles = getComputedStyle(document.documentElement);
   g.scale(ratio, ratio);
   g.font = '12px Segoe UI, sans-serif';
 
@@ -39,8 +39,8 @@ function drawChart(canvas, sizes, series) {
   const x = n => left + 14 + (Math.log10(n) - first) / span * (right - left - 28);
   const y = v => bottom - (Math.log10(Math.max(v, 0.01)) - low) / (high - low) * (bottom - top);
 
-  g.strokeStyle = '#e3e9f4';
-  g.fillStyle = '#62708c';
+  g.strokeStyle = styles.getPropertyValue('--chart-grid').trim();
+  g.fillStyle = styles.getPropertyValue('--chart-text').trim();
   g.textAlign = 'right';
   for (let p = low; p <= high; p++) {
     g.beginPath(); g.moveTo(left, y(10 ** p)); g.lineTo(right, y(10 ** p)); g.stroke();
@@ -62,7 +62,9 @@ function drawChart(canvas, sizes, series) {
 function drawCharts() {
   if (!latest) return;
   const sizes = latest.sizes.map(s => s.records);
-  const lines = value => KEYS.map(k => ({ color: COLORS[k], values: latest.sizes.map(s => value(s[k], s.records)) }));
+  const colors = Object.fromEntries(KEYS.map(key =>
+    [key, getComputedStyle(document.documentElement).getPropertyValue(`--chart-${key}`).trim()]));
+  const lines = value => KEYS.map(k => ({ color: colors[k], values: latest.sizes.map(s => value(s[k], s.records)) }));
   OPS.forEach(([op]) => drawChart($('chart-' + op), sizes, lines(d => d[op].perOpNs)));
   drawChart($('chart-memory'), sizes, lines((d, n) => d.memoryBytes / n));
 }
@@ -148,6 +150,7 @@ $('run').addEventListener('click', async () => {
 });
 
 window.addEventListener('resize', drawCharts);
+window.addEventListener('themechange', drawCharts);
 loadLive().catch(e => showMessage(e.message, 'error'));
 api('/api/benchmark/results').then(show).catch(e => {
   if (e.status !== 404 || e.message !== 'No benchmark has been run yet')

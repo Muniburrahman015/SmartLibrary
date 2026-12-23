@@ -15,7 +15,8 @@ using json = nlohmann::json;
 
 inline json bookToJson(const Book& b) {
     return json{{"id", b.id}, {"title", b.title}, {"author", b.author},
-                {"category", b.category}, {"status", b.status}, {"seq", b.seq}};
+                {"category", b.category}, {"studentName", b.studentName},
+                {"studentId", b.studentId}, {"status", b.status}, {"seq", b.seq}};
 }
 
 inline bool fileExists(const std::string& path) { return std::ifstream(path).good(); }
@@ -71,6 +72,8 @@ inline std::vector<Book> readBooksFromFile(const std::string& path) {
             !item.contains("author") || !item.contains("category") ||
             !item.contains("status") || !item.contains("seq"))
             throw std::runtime_error("Book record is missing a required field in " + path);
+        if (item.contains("studentName") != item.contains("studentId"))
+            throw std::runtime_error("Book borrower data is incomplete in " + path);
 
         const long long id = readJsonInteger(item.at("id"), "Book ID");
         const long long seq = readJsonInteger(item.at("seq"), "Book sequence");
@@ -97,6 +100,17 @@ inline std::vector<Book> readBooksFromFile(const std::string& path) {
         }
         if (b.status != "Available" && b.status != "Issued")
             throw std::runtime_error("Book status must be Available or Issued");
+        if (item.contains("studentName")) {
+            if (!item.at("studentName").is_string() || !item.at("studentId").is_string())
+                throw std::runtime_error("Book borrower data must be strings");
+            b.studentName = item.at("studentName").get<std::string>();
+            b.studentId = item.at("studentId").get<std::string>();
+            const bool hasName = !b.studentName.empty();
+            const bool hasStudentId = !b.studentId.empty();
+            if (hasName != hasStudentId || b.studentName.size() > 200 ||
+                b.studentId.size() > 50 || (b.status == "Available" && hasName))
+                throw std::runtime_error("Book borrower data is invalid");
+        }
         books.push_back(std::move(b));
     }
     return books;

@@ -17,12 +17,24 @@ static bool runTests(const std::string& path) {
     first.author = "Author";
     first.category = "Category";
     CHECK(source.add(first));
+    CHECK(source.setStatus(41, "Issued", "Student One", "S-41"));
     CHECK(saveBooks(path, source));
 
     LibraryManager restored;
     loadBooks(path, restored);
     CHECK(restored.size() == 1 && restored.inSync());
-    CHECK(restored.find(41, Structure::AVL)->title == "First");
+    Book* restoredFirst = restored.find(41, Structure::AVL);
+    CHECK(restoredFirst->title == "First");
+    CHECK(restoredFirst->status == "Issued");
+    CHECK(restoredFirst->studentName == "Student One" && restoredFirst->studentId == "S-41");
+
+    CHECK(source.setStatus(41, "Available"));
+    CHECK(saveBooks(path, source));
+    LibraryManager returned;
+    loadBooks(path, returned);
+    Book* returnedFirst = returned.find(41, Structure::Hash);
+    CHECK(returnedFirst->status == "Available");
+    CHECK(returnedFirst->studentName.empty() && returnedFirst->studentId.empty());
 
     Book second;
     second.id = 42;

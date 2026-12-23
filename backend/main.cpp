@@ -7,8 +7,10 @@
 
 #include <algorithm>
 #include <cctype>
+#include <filesystem>
 #include <iostream>
 #include <mutex>
+#include <system_error>
 
 #include "Benchmark.h"
 #include "LibraryManager.h"
@@ -250,19 +252,29 @@ int main(int argc, char** argv) {
         int id;
         json body;
         std::string status;
+        std::string studentName, studentId;
         if (!parseId(req.matches[1], id)) return fail(res, 400, "Invalid Book ID");
         if (!readJson(req, res, body)) return;
         if (!readText(body, "status", status) || (status != "Available" && status != "Issued"))
             return fail(res, 400, "status must be Available or Issued");
+        if (status == "Issued") {
+            if (!readText(body, "studentName", studentName) ||
+                !readText(body, "studentId", studentId) || studentId.size() > 50)
+                return fail(res, 400, "A student name and ID (max 50 characters) are required to issue a book");
+        }
 
         std::lock_guard<std::mutex> guard(libraryLock);
         Book* book = library.find(id, Structure::Hash);
         if (!book) return fail(res, 404, "No book with that ID");
+        if (book->status == status)
+            return fail(res, 409, "Book is already " + status);
         const std::string old = book->status;
-        if (!library.setStatus(id, status))
+        const std::string oldStudentName = book->studentName;
+        const std::string oldStudentId = book->studentId;
+        if (!library.setStatus(id, status, studentName, studentId))
             return fail(res, 500, "Could not update all book records");
         if (!saveBooks(dataFile, library)) {
-            library.setStatus(id, old);
+            library.setStatus(id, old, oldStudentName, oldStudentId);
             return fail(res, 500, "Could not save books.json");
         }
         send(res, 200, json{{"message", "Status updated"}});
@@ -325,9 +337,18 @@ int main(int argc, char** argv) {
 
     server.Get("/api/benchmark/results", [&](const Request&, Response& res) {
         std::lock_guard<std::mutex> guard(resultLock);
+        std::error_code ec;
+        const bool exists = std::filesystem::exists(resultFile, ec);
+        if (ec) return fail(res, 500, "Could not check benchmark results file");
+        if (!exists) return fail(res, 404, "No benchmark has been run yet");
+
         std::ifstream in(resultFile, std::ios::binary);
-        json saved = in ? json::parse(in, nullptr, false) : json();
-        if (!in || saved.is_discarded()) return fail(res, 404, "No benchmark has been run yet");
+        if (!in) return fail(res, 500, "Could not read benchmark results file");
+        json saved = json::parse(in, nullptr, false);
+        if (saved.is_discarded() || !saved.is_object() ||
+            !saved.contains("sizes") || !saved.at("sizes").is_array() ||
+            !saved.contains("matrix") || !saved.at("matrix").is_object())
+            return fail(res, 500, "Benchmark results file is invalid");
         send(res, 200, saved);
     });
 
